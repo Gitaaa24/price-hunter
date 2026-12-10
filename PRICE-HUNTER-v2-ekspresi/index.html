@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRICE HUNTER: The Mystery of the Lost Prices</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-shell">
+    <!-- Tombol Toggle SFX Openverse -->
+    <button id="btn-toggle-sfx" class="sfx-fab" title="Aktifkan/Matikan SFX Openverse">SFX: ON</button>
+
+    <!-- SCREEN 1: MAIN MENU -->
+    <section id="screen-menu" class="screen active">
+      <div class="bg-layer menu-bg"></div>
+      <div class="menu-overlay">
+        <div class="menu-stage">
+          <div class="menu-char-wrap">
+            <img id="menu-hero-reaction" src="assets/characters/main-character/happy.png" alt="Reaksi Petualang" class="menu-reaction-bubble" />
+            <img src="assets/characters/main-character/idle.png" alt="Adventurer" class="menu-char menu-char-left" />
+          </div>
+          <div class="menu-card">
+            <span class="badge-tag">GAME EDUKASI SPLDV</span>
+            <h1 class="game-title">PRICE HUNTER</h1>
+            <p class="game-subtitle">The Mystery of the Lost Prices</p>
+            <div class="menu-crystals">
+              <img src="assets/items/crystals/blue-crystal.png" alt="Kristal Biru" class="crystal-mini float-slow" />
+              <img src="assets/items/crystals/red-crystal.png" alt="Kristal Merah" class="crystal-mini float-delay" />
+            </div>
+            <div class="menu-actions">
+              <button id="btn-start-game" class="btn btn-primary btn-lg">Mulai Petualangan</button>
+              <button id="btn-continue-game" class="btn btn-gold hidden">Lanjutkan Permainan</button>
+              <button id="btn-reset-save" class="btn btn-ghost hidden">Ulang dari Awal</button>
+            </div>
+          </div>
+          <div class="menu-char-wrap">
+            <img id="menu-genie-reaction" src="assets/characters/genie/happy.png" alt="Reaksi Jin" class="menu-reaction-bubble" />
+            <img src="assets/characters/genie/idle.png" alt="Jin Penjaga Toko" class="menu-char menu-char-right float-slow" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: STORY & DIALOGUE -->
+    <section id="screen-story" class="screen">
+      <div class="bg-layer dialogue-bg"></div>
+
+      <header class="story-hud">
+        <div class="hud-pill">Misi Utama: <strong id="story-main-count">0</strong> / 3</div>
+        <div class="hud-pill">Harga Ditemukan: <strong id="story-bonus-count">0</strong> / 5</div>
+        <button id="btn-skip-story" class="btn btn-sm btn-ghost">Lewati ke Toko</button>
+      </header>
+
+      <!-- Panggung Karakter Full-Body + Gelembung Ekspresi Reaksi -->
+      <div class="character-stage">
+        <div class="char-slot" id="slot-left">
+          <div id="bubble-left" class="stage-expr-bubble hidden">
+            <img id="bubble-img-left" src="assets/characters/main-character/happy.png" alt="Ekspresi Kiri" />
+          </div>
+          <img id="stage-char-left" src="assets/characters/main-character/idle.png" alt="" class="stage-sprite" />
+        </div>
+        <div class="char-slot" id="slot-center">
+          <div id="bubble-center" class="stage-expr-bubble hidden">
+            <img id="bubble-img-center" src="assets/characters/tono/happy.png" alt="Ekspresi Tengah" />
+          </div>
+          <img id="stage-char-center" src="assets/characters/tono/idle.png" alt="" class="stage-sprite hidden" />
+        </div>
+        <div class="char-slot" id="slot-right">
+          <div id="bubble-right" class="stage-expr-bubble hidden">
+            <img id="bubble-img-right" src="assets/characters/genie/happy.png" alt="Ekspresi Kanan" />
+          </div>
+          <img id="stage-char-right" src="assets/characters/genie/idle.png" alt="" class="stage-sprite hidden" />
+        </div>
+      </div>
+
+      <!-- Kotak Dialog Bawah dengan Portrait Ekspresi Dinamis -->
+      <div class="dialogue-dock">
+        <div class="portrait-frame">
+          <img id="dialogue-portrait" src="assets/characters/main-character/happy.png" alt="Ekspresi Karakter" />
+          <span id="dialogue-mood-tag" class="mood-tag">Senang</span>
+        </div>
+        <div class="dialogue-box">
+          <div class="speaker-bar">
+            <span id="speaker-name" class="speaker-name">Petualang</span>
+            <span id="dialogue-progress" class="dialogue-progress">1 / 10</span>
+          </div>
+          <p id="dialogue-text" class="dialogue-text"></p>
+          <div class="dialogue-controls">
+            <button id="btn-prev-dialogue" class="btn btn-sm btn-ghost">Kembali</button>
+            <button id="btn-next-dialogue" class="btn btn-primary btn-sm">Lanjut</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: TUTORIAL SPLDV (KRISTAL BIRU & MERAH) -->
+    <section id="screen-tutorial" class="screen">
+      <div class="bg-layer dialogue-bg"></div>
+      <div class="tutorial-overlay">
+        <div class="tutorial-card">
+          <div class="tutorial-header">
+            <div class="tutorial-avatars">
+              <div class="tut-char-chip">
+                <img id="tutorial-hero-expr" src="assets/characters/main-character/confused.png" alt="Petualang" class="tutorial-avatar" />
+                <span class="tut-char-label">Petualang</span>
+              </div>
+              <div class="tut-char-chip">
+                <img id="tutorial-genie-expr" src="assets/characters/genie/happy.png" alt="Jin Penjaga Toko" class="tutorial-avatar" />
+                <span class="tut-char-label">Jin Toko</span>
+              </div>
+            </div>
+            <div>
+              <span class="badge-tag">TUTORIAL SPLDV</span>
+              <h2>Rahasia Kristal Biru &amp; Merah</h2>
+              <p id="tutorial-mood-line" class="tutorial-mood-line">Jin siap mengajarimu cara memecahkan harga kristal!</p>
+            </div>
+          </div>
+
+          <div class="crystal-showcase">
+            <div class="crystal-card">
+              <img src="assets/items/crystals/blue-crystal.png" alt="Kristal Biru" class="crystal-img float-slow" />
+              <span class="crystal-label">Kristal Biru (x)</span>
+            </div>
+            <div class="crystal-equations">
+              <p><strong>Petunjuk 1:</strong> 2 Kristal Biru + 1 Kristal Merah = <strong>Rp 11.000</strong></p>
+              <p><strong>Petunjuk 2:</strong> 1 Kristal Biru + 1 Kristal Merah = <strong>Rp 7.000</strong></p>
+            </div>
+            <div class="crystal-card">
+              <img src="assets/items/crystals/red-crystal.png" alt="Kristal Merah" class="crystal-img float-delay" />
+              <span class="crystal-label">Kristal Merah (y)</span>
+            </div>
+          </div>
+
+          <div id="tutorial-step-box" class="tutorial-step-box"></div>
+
+          <div class="tutorial-footer">
+            <button id="btn-tut-prev" class="btn btn-ghost">Sebelumnya</button>
+            <span id="tutorial-step-indicator">Langkah 1 / 4</span>
+            <button id="btn-tut-next" class="btn btn-primary">Lanjut</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: MENU TEBAK HARGA & TOKO -->
+    <section id="screen-store" class="screen">
+      <div class="bg-layer store-bg"></div>
+
+      <header class="store-hud">
+        <div class="hud-left">
+          <button id="btn-back-menu" class="btn btn-sm btn-ghost">Menu</button>
+          <button id="btn-open-tutorial" class="btn btn-sm btn-gold">Ulang Tutorial</button>
+        </div>
+        <div class="hud-right">
+          <div class="hud-pill">Misi Utama: <strong id="hud-main-progress">0</strong> / 3</div>
+          <div class="hud-pill">Harga Ditemukan: <strong id="hud-bonus-progress">0</strong> / 5</div>
+        </div>
+      </header>
+
+      <!-- 3 Karakter Pendamping Aktif di Toko (Petualang, Tono/Rani, Jin) -->
+      <aside class="store-characters">
+        <div class="store-char-card" id="card-hero">
+          <div id="quote-hero" class="char-quote">Ayo kita hitung harganya!</div>
+          <img id="store-hero-expr" src="assets/characters/main-character/happy.png" alt="Petualang" class="store-char-img" />
+          <span class="char-caption">Petualang</span>
+        </div>
+
+        <div class="store-char-card" id="card-friend">
+          <div id="quote-friend" class="char-quote">Bantu aku cari harganya ya!</div>
+          <img id="store-friend-expr" src="assets/characters/tono/confused.png" alt="Teman" class="store-char-img" />
+          <span id="store-friend-name" class="char-caption">Tono</span>
+        </div>
+
+        <div class="store-char-card" id="card-genie">
+          <div id="quote-genie" class="char-quote">Hihi, bisa menebaknya?</div>
+          <img id="store-genie-expr" src="assets/characters/genie/happy.png" alt="Jin Penjaga Toko" class="store-char-img float-slow" />
+          <span class="char-caption">Jin Toko</span>
+        </div>
+      </aside>
+
+      <!-- 5 Slot Barang di Meja Toko -->
+      <div class="item-selector-row" id="item-selector-row">
+        <button class="item-slot" data-item="buku">
+          <span class="item-name">Buku Tulis</span>
+          <span class="item-price" id="price-buku">Rp ????</span>
+        </button>
+        <button class="item-slot" data-item="pensil">
+          <span class="item-name">Pensil</span>
+          <span class="item-price" id="price-pensil">Rp ????</span>
+        </button>
+        <button class="item-slot" data-item="pulpen">
+          <span class="item-name">Pulpen</span>
+          <span class="item-price" id="price-pulpen">Rp ????</span>
+        </button>
+        <button class="item-slot" data-item="penghapus">
+          <span class="item-name">Penghapus</span>
+          <span class="item-price" id="price-penghapus">Rp ????</span>
+        </button>
+        <button class="item-slot" data-item="penggaris">
+          <span class="item-name">Penggaris</span>
+          <span class="item-price" id="price-penggaris">Rp ????</span>
+        </button>
+      </div>
+
+      <!-- Panel Soal Tantangan & Input Tebak Harga -->
+      <div class="challenge-panel">
+        <div class="challenge-left">
+          <div class="challenge-header">
+            <span id="mission-badge" class="badge-tag">SOAL TANTANGAN</span>
+            <button id="btn-show-hint" class="btn btn-sm btn-ghost">Petunjuk SPLDV</button>
+          </div>
+          <p id="mission-clue" class="mission-clue">
+            Pilih salah satu barang di meja toko untuk memecahkan misteri harganya!
+          </p>
+          <p id="mission-hint" class="mission-hint hidden"></p>
+          <p id="feedback-msg" class="feedback-msg"></p>
+        </div>
+
+        <form id="answer-form" class="challenge-right">
+          <div class="answer-title">Jawaban Kamu :</div>
+          <div class="input-pair">
+            <div class="input-group">
+              <label id="label-var1" for="input-var1">Barang 1 (Rp)</label>
+              <input id="input-var1" type="number" min="0" step="500" placeholder="contoh: 5000" required />
+            </div>
+            <span class="and-sep">dan</span>
+            <div class="input-group">
+              <label id="label-var2" for="input-var2">Barang 2 (Rp)</label>
+              <input id="input-var2" type="number" min="0" step="500" placeholder="contoh: 2000" required />
+            </div>
+          </div>
+          <button type="submit" id="btn-check-answer" class="btn btn-primary btn-block">Periksa Jawaban</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- MODAL VICTORY (SEMUA 4 KARAKTER IKUT BEREAKSI) -->
+    <div id="victory-modal" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-sprites">
+          <img id="modal-hero-img" src="assets/characters/main-character/happy.png" alt="Petualang" class="modal-avatar" />
+          <img id="modal-tono-img" src="assets/characters/tono/happy.png" alt="Tono" class="modal-avatar" />
+          <img id="modal-rani-img" src="assets/characters/rani/happy.png" alt="Rani" class="modal-avatar" />
+          <img id="modal-genie-img" src="assets/characters/genie/surprised.png" alt="Jin Penjaga Toko" class="modal-avatar" />
+        </div>
+        <span id="modal-badge" class="badge-tag">MISI SELESAI</span>
+        <h2 id="modal-title">Selamat!</h2>
+        <p id="modal-desc"></p>
+        <div class="modal-actions">
+          <button id="btn-modal-continue" class="btn btn-primary">Lanjutkan Eksplorasi</button>
+          <button id="btn-modal-restart" class="btn btn-ghost">Main Lagi</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <script src="sfx.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
